@@ -29,17 +29,17 @@ export function Ch2HostelRules() {
         <TrackToggle />
       </div>
 
-      {/* Allotment + Reference Photo */}
+      {/* Allotment + Reference Photo / Drive Folder */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="surface-card flex flex-col justify-between p-5 sm:p-6 lg:col-span-7">
           <div>
             <h3 className="text-lg font-semibold text-[var(--text-primary)]">
-              Room allotment ({track === 'boys' ? 'Boys hostels' : 'Girls hostels — SPS & RLV'})
+              Room allotment ({track === 'boys' ? 'Boys — 1st year inside hostels' : 'Girls hostels — SPS & RLV'})
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
               Room allotment is <strong className="text-[var(--text-primary)]">random</strong>.
               {track === 'boys'
-                ? ' Boys can choose only between single sharing or triple sharing rooms.'
+                ? ' First-year boys are given Ahalya (4-sharing) or Arundhathi (2-sharing) inside hostel with a Grey ID card tag.'
                 : ' First-year girls are allotted in SPS or RLV and can choose between 4-in-1 or 5-in-1 sharing rooms.'}
             </p>
 
@@ -47,15 +47,27 @@ export function Ch2HostelRules() {
               <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-subtle)] p-3.5">
                 <span className="text-xs text-[var(--text-muted)]">Sharing options</span>
                 <p className="mt-1 text-sm font-semibold text-[var(--text-primary)]">
-                  {track === 'boys' ? 'Single or 3-in-1' : '4-in-1 or 5-in-1'}
+                  {track === 'boys' ? '4-sharing or 2-sharing' : '4-in-1 or 5-in-1'}
                 </p>
               </div>
               <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-subtle)] p-3.5">
                 <span className="text-xs text-[var(--text-muted)]">First-year blocks</span>
                 <p className="mt-1 text-sm font-semibold text-[var(--text-primary)]">
-                  {track === 'boys' ? 'Ahalya, Arundhati, SV, Anasuya' : 'SPS or RLV'}
+                  {track === 'boys' ? 'Ahalya / Arundhathi (Grey tag)' : 'SPS or RLV'}
                 </p>
               </div>
+            </div>
+
+            <div className="mt-4">
+              <a
+                href={REPO_LINKS.hostelDrive}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex h-10 items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--surface-subtle)] px-4 text-xs font-semibold text-[var(--accent-primary)] no-underline transition hover:bg-[var(--surface-elevated)]"
+              >
+                Hostel photos &amp; videos (all types)
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
             </div>
           </div>
 
@@ -67,11 +79,37 @@ export function Ch2HostelRules() {
         </div>
 
         <div className="lg:col-span-5">
-          <ReferenceFigure
-            image={
-              track === 'boys' ? REFERENCE_IMAGES.boysHostel : REFERENCE_IMAGES.girlsHostel
-            }
-          />
+          {track === 'boys' ? (
+            <div className="surface-card flex h-full flex-col justify-between p-5 sm:p-6">
+              <div>
+                <span className="mono-data rounded-md bg-[var(--accent-prestige-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--accent-prestige-ink)]">
+                  Updated gallery
+                </span>
+                <h3 className="mt-3 text-base font-semibold text-[var(--text-primary)]">
+                  All hostel types — photos &amp; videos
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  The upstream handbook moved boys and other hostel room tours into a shared Google
+                  Drive folder covering Ahalya (4-sharing), Arundhathi (2-sharing), and more.
+                </p>
+              </div>
+              <a
+                href={REPO_LINKS.hostelDrive}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-5 inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl px-4 text-xs font-semibold no-underline transition hover:opacity-95"
+                style={{
+                  background: 'var(--accent-primary)',
+                  color: 'var(--text-on-accent)',
+                }}
+              >
+                Open Google Drive folder
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </div>
+          ) : (
+            <ReferenceFigure image={REFERENCE_IMAGES.girlsHostel} />
+          )}
         </div>
       </div>
 

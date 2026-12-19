@@ -49,7 +49,7 @@ export const CHAPTERS: ChapterMeta[] = [
     number: '04',
     shortTitle: 'Academics & GPA',
     title: 'Academics, labs, grading & attendance',
-    subtitle: 'Class hours, Khaki lab uniforms, CIA structure, interactive SGPA calculator, and the 80% attendance threshold.',
+    subtitle: 'Class hours, 1st-sem subjects table, Khaki lab uniforms, CIA structure, SGPA calculator, and the 75% per-course attendance rule.',
   },
   {
     id: 'portals-banking',
@@ -76,7 +76,8 @@ export const CHAPTERS: ChapterMeta[] = [
 
 export const REPO_LINKS = {
   repo: 'https://github.com/lonepo/SASTRA101',
-  academicCalendar: 'https://github.com/user-attachments/files/21436501/MC_Academic_Calendar_2025-26.pdf',
+  academicCalendar: 'https://sastra.edu/academics/calendar.html',
+  hostelDrive: 'https://drive.google.com/drive/folders/1YpSbW1fef9WzPVUxEqL5DvI7qy78vXO1?usp=sharing',
   swi: 'https://webstream.sastra.edu/sastrapwi/',
   locate: 'https://locate.sastra.edu/',
   sastra4you: 'https://sastra4you.pythonanywhere.com/',
@@ -84,6 +85,40 @@ export const REPO_LINKS = {
   abcGuide: 'https://www.abc.gov.in/assets/resources/Step_by_Step_Guide_ABCID_Students.pdf',
   sastraTbi: 'https://sastratbi.in',
 };
+
+export interface SubjectRow {
+  code: string;
+  name: string;
+  l: string;
+  t: string;
+  p: string;
+  credits: string;
+}
+
+export const FIRST_SEM_SUBJECTS: SubjectRow[] = [
+  { code: 'ENG140 / CSE111', name: 'Gen AI and Effective Communication / Fundamentals of AI', l: '2 / 2', t: '0 / 1', p: '0 / 0', credits: '2 / 3' },
+  { code: 'MAT154', name: 'Calculus', l: '3', t: '1', p: '0', credits: '4' },
+  { code: 'CSE101R01', name: 'Problem Solving and Programming in C', l: '3', t: '0', p: '2', credits: '4' },
+  { code: 'PHY101R02 / CHY101R01', name: 'Engineering Physics / Engineering Chemistry', l: '3 / 3', t: '0 / 0', p: '2 / 2', credits: '4 / 4' },
+  { code: 'EEE101R02 / EIE101R02', name: 'Basic Electrical Engineering / Basic Electronics Engineering', l: '2 / 2', t: '0 / 0', p: '2 / 2', credits: '3 / 3' },
+  { code: 'MEC102 / CIV103', name: 'Introduction to Engineering Design / Engineering Graphics', l: '2 / 1', t: '0 / 0', p: '0 / 4', credits: '2 / 3' },
+  { code: 'MEC103', name: 'Engineering Practice Laboratory', l: '0', t: '0', p: '2', credits: '1' },
+];
+
+export const FIRST_SEM_GROUPS = [
+  {
+    name: 'Group I',
+    courses: 'Gen AI and Effective Communication, Engineering Physics, Basic Electrical Engineering, Introduction to Engineering Design, Engineering Practice Laboratory',
+    pattern: '15L – 1T – 8P',
+    credits: '20 Credits',
+  },
+  {
+    name: 'Group II',
+    courses: 'Fundamentals of AI, Engineering Chemistry, Basic Electronics Engineering, Engineering Graphics',
+    pattern: '14L – 2T – 10P',
+    credits: '21 Credits',
+  },
+];
 
 export const REFERENCE_IMAGES: Record<string, ReferenceImage> = {
   boysHostel: {

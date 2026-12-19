@@ -1,0 +1,39 @@
+name: Sync Upstream SASTRA101
+
+on:
+  schedule:
+    # Check for updates from lonepo/SASTRA101 daily at 06:00 UTC
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-upstream:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Pull latest changes from lonepo/SASTRA101 into upstream-sastra101/
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add upstream https://github.com/lonepo/SASTRA101.git || git remote set-url upstream https://github.com/lonepo/SASTRA101.git
+          git fetch upstream main
+          if git diff --quiet HEAD:upstream-sastra101 upstream/main 2>/dev/null; then
+            echo "upstream-sastra101 is already up to date with lonepo/SASTRA101."
+            exit 0
+          fi
+          git subtree pull --prefix=upstream-sastra101 upstream main --squash -m "chore(sync): update upstream-sastra101 from lonepo/SASTRA101"
+          git push origin main
+
+      - name: Trigger Vercel Deploy Hook (optional)
+        if: env.VERCEL_DEPLOY_HOOK_URL != ''
+        env:
+          VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
+          curl -fsS -X POST "$VERCEL_DEPLOY_HOOK_URL"

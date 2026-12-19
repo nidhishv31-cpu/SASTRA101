@@ -81,7 +81,7 @@ export function ChapterRail() {
           <p className="text-xs font-semibold text-[var(--text-muted)]">Direct portals</p>
           <ul className="space-y-1.5 text-xs">
             {[
-              { label: 'Academic Calendar PDF', href: REPO_LINKS.academicCalendar },
+              { label: 'SASTRA Academic Calendar', href: REPO_LINKS.academicCalendar },
               { label: 'Student Web Interface', href: REPO_LINKS.swi },
               { label: 'Campus GPS (locate)', href: REPO_LINKS.locate },
               { label: 'Material Hub', href: REPO_LINKS.materialHub },

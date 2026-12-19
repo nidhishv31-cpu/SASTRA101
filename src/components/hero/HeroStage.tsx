@@ -43,7 +43,7 @@ export function HeroStage() {
               rel="noreferrer"
               className="font-semibold text-[var(--accent-primary)] no-underline hover:underline"
             >
-              Academic Calendar PDF
+              SASTRA Academic Calendar
             </a>
           </div>
 
@@ -62,8 +62,8 @@ export function HeroStage() {
             style={{ fontSize: 'var(--text-lead)', lineHeight: 1.58 }}
           >
             Everything incoming B.Tech freshers actually need — from admission documents and
-            hostel roll-call rules to the 33-location campus directory, Khaki lab uniforms, 80%
-            attendance thresholds, CUB banking, and campus culture.
+            hostel roll-call rules to the 33-location campus directory, 1st-semester subjects, Khaki
+            lab uniforms, 75% per-course attendance rules, CUB banking, and campus culture.
           </p>
 
           <div data-hero-stagger className="flex flex-wrap items-center gap-3 pt-1">
@@ -90,7 +90,7 @@ export function HeroStage() {
               className="inline-flex h-11 items-center gap-2 rounded-xl px-3.5 text-sm font-semibold text-[var(--accent-primary)] no-underline hover:underline"
             >
               <FileText className="h-4 w-4" aria-hidden="true" />
-              SGPA &amp; 80% rule
+              SGPA &amp; 75% rule
             </a>
           </div>
 
@@ -151,8 +151,8 @@ export function HeroStage() {
             {/* Key Repo Metrics */}
             <dl className="orientation-pass__layer-mid mt-5 grid grid-cols-2 gap-3">
               <div className="rounded-xl border border-white/12 bg-white/6 p-3">
-                <dt className="text-[11px] text-slate-300">Minimum attendance</dt>
-                <dd className="mono-data mt-1 text-lg font-semibold text-white">80%</dd>
+                <dt className="text-[11px] text-slate-300">Min. per-course att.</dt>
+                <dd className="mono-data mt-1 text-lg font-semibold text-white">75%</dd>
               </div>
               <div className="rounded-xl border border-white/12 bg-white/6 p-3">
                 <dt className="text-[11px] text-slate-300">Class window</dt>

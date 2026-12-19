@@ -1,5 +1,10 @@
 import { BookOpenCheck, Clock, GraduationCap, ShieldAlert } from 'lucide-react';
-import { CHAPTERS, REFERENCE_IMAGES } from '../../data/handbookData';
+import {
+  CHAPTERS,
+  FIRST_SEM_GROUPS,
+  FIRST_SEM_SUBJECTS,
+  REFERENCE_IMAGES,
+} from '../../data/handbookData';
 import { ChapterSection } from '../layout/ChapterSection';
 import { CgpaCalculator } from '../widgets/CgpaCalculator';
 import { AttendanceVisualizer } from '../widgets/AttendanceVisualizer';
@@ -62,10 +67,98 @@ export function Ch4Academics() {
         </div>
       </div>
 
-      {/* Timetable & 1st Sem Subjects Gallery */}
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        <ReferenceFigure image={REFERENCE_IMAGES.timetable} />
-        <ReferenceFigure image={REFERENCE_IMAGES.firstSemSubjects} />
+      {/* Sample Timetable + Full 1st Semester Subjects Table */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <ReferenceFigure image={REFERENCE_IMAGES.timetable} aspectClass="aspect-[4/3]" />
+        </div>
+
+        <div className="surface-card overflow-hidden lg:col-span-7">
+          <div className="border-b border-[var(--border-subtle)] p-5">
+            <h3 className="text-base font-semibold text-[var(--text-primary)]">
+              1st semester subjects &amp; credit structure
+            </h3>
+            <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
+              Paired rows show Group I / Group II equivalents. 2nd semester includes
+              department-specific courses (to be updated in upstream).
+            </p>
+          </div>
+          <div
+            tabIndex={0}
+            role="region"
+            aria-label="First semester subjects table"
+            className="overflow-x-auto"
+          >
+            <table className="w-full border-collapse text-left text-xs sm:text-sm">
+              <caption className="sr-only">
+                First semester B.Tech course codes, names, L-T-P hours, and credits
+              </caption>
+              <thead className="bg-[var(--surface-subtle)] text-[11px] font-semibold text-[var(--text-secondary)]">
+                <tr>
+                  <th scope="col" className="border-b border-[var(--border-subtle)] px-4 py-2.5">
+                    Code
+                  </th>
+                  <th scope="col" className="border-b border-[var(--border-subtle)] px-3 py-2.5">
+                    Course name
+                  </th>
+                  <th scope="col" className="border-b border-[var(--border-subtle)] px-2.5 py-2.5 text-center">
+                    L
+                  </th>
+                  <th scope="col" className="border-b border-[var(--border-subtle)] px-2.5 py-2.5 text-center">
+                    T
+                  </th>
+                  <th scope="col" className="border-b border-[var(--border-subtle)] px-2.5 py-2.5 text-center">
+                    P
+                  </th>
+                  <th scope="col" className="border-b border-[var(--border-subtle)] px-4 py-2.5 text-right">
+                    Credits
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--border-subtle)]">
+                {FIRST_SEM_SUBJECTS.map((subj) => (
+                  <tr key={subj.code} className="hover:bg-[var(--surface-subtle)]">
+                    <td className="mono-data whitespace-nowrap px-4 py-2.5 text-[11px] font-semibold text-[var(--accent-primary)]">
+                      {subj.code}
+                    </td>
+                    <td className="px-3 py-2.5 text-xs text-[var(--text-primary)]">{subj.name}</td>
+                    <td className="mono-data px-2.5 py-2.5 text-center text-[11px] text-[var(--text-secondary)]">
+                      {subj.l}
+                    </td>
+                    <td className="mono-data px-2.5 py-2.5 text-center text-[11px] text-[var(--text-secondary)]">
+                      {subj.t}
+                    </td>
+                    <td className="mono-data px-2.5 py-2.5 text-center text-[11px] text-[var(--text-secondary)]">
+                      {subj.p}
+                    </td>
+                    <td className="mono-data whitespace-nowrap px-4 py-2.5 text-right text-[11px] font-semibold text-[var(--text-primary)]">
+                      {subj.credits}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="grid grid-cols-1 gap-3 border-t border-[var(--border-subtle)] bg-[var(--surface-subtle)] p-4 sm:grid-cols-2">
+            {FIRST_SEM_GROUPS.map((g) => (
+              <div
+                key={g.name}
+                className="rounded-xl border border-[var(--border-card)] bg-[var(--surface-elevated)] p-3"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-semibold text-[var(--text-primary)]">{g.name}</span>
+                  <span className="mono-data rounded-md bg-[var(--accent-primary-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--accent-primary)]">
+                    {g.credits}
+                  </span>
+                </div>
+                <p className="mono-data mt-1 text-[11px] text-[var(--text-muted)]">{g.pattern}</p>
+                <p className="mt-1 text-[11px] leading-relaxed text-[var(--text-secondary)]">
+                  {g.courses}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
 
       {/* Khaki Lab Uniform & Shoes */}

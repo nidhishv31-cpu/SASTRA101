@@ -27,7 +27,7 @@ export function Ch1BeforeArrival() {
             color: 'var(--text-on-accent)',
           }}
         >
-          Academic Calendar 2025–26
+          SASTRA Academic Calendar
           <ExternalLink className="h-4 w-4" aria-hidden="true" />
         </a>
       </div>

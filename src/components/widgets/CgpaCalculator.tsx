@@ -10,17 +10,18 @@ interface CourseRow {
 }
 
 const DEFAULT_COURSES: CourseRow[] = [
-  { id: 1, name: 'Engineering Mathematics I', credits: 4, points: 9 },
-  { id: 2, name: 'Problem Solving & C Programming', credits: 4, points: 10 },
-  { id: 3, name: 'Engineering Physics / Chemistry', credits: 4, points: 8 },
-  { id: 4, name: 'Basic Electrical & Electronics', credits: 3, points: 9 },
-  { id: 5, name: 'Engineering Graphics (FreeCAD)', credits: 3, points: 9 },
-  { id: 6, name: 'Science & Engineering Lab', credits: 2, points: 10 },
+  { id: 1, name: 'ENG140 — Gen AI & Effective Communication', credits: 2, points: 9 },
+  { id: 2, name: 'MAT154 — Calculus', credits: 4, points: 9 },
+  { id: 3, name: 'CSE101R01 — Problem Solving & C Programming', credits: 4, points: 10 },
+  { id: 4, name: 'PHY101R02 — Engineering Physics', credits: 4, points: 8 },
+  { id: 5, name: 'EEE101R02 — Basic Electrical Engineering', credits: 3, points: 9 },
+  { id: 6, name: 'MEC102 — Intro to Engineering Design', credits: 2, points: 9 },
+  { id: 7, name: 'MEC103 — Engineering Practice Lab', credits: 1, points: 10 },
 ];
 
 export function CgpaCalculator() {
   const [courses, setCourses] = useState<CourseRow[]>(DEFAULT_COURSES);
-  const [nextId, setNextId] = useState(7);
+  const [nextId, setNextId] = useState(8);
 
   const { totalCredits, weightedSum, sgpa } = useMemo(() => {
     const credits = courses.reduce((acc, c) => acc + c.credits, 0);

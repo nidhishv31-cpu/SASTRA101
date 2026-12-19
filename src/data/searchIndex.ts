@@ -15,8 +15,8 @@ const CORE_TOPICS: SearchEntry[] = [
     title: 'Reopening Date & Academic Calendar',
     sectionId: 'before-arrival',
     chapter: '01 · Before arrival',
-    keywords: 'august 1 2025 reopening calendar pdf btech',
-    summary: 'B.Tech reopening August 1, 2025 + MC Academic Calendar PDF.',
+    keywords: 'august 1 2025 reopening calendar btech sastra edu',
+    summary: 'B.Tech reopening August 1, 2025 + official SASTRA Academic Calendar.',
   },
   {
     id: 'topic-documents',
@@ -39,8 +39,8 @@ const CORE_TOPICS: SearchEntry[] = [
     title: 'Room Allotment (Boys & Girls)',
     sectionId: 'hostel-rules',
     chapter: '02 · Hostels & rules',
-    keywords: 'single triple 4 in 1 5 in 1 sps rlv random allotment vani vihar',
-    summary: 'Random allotment: Boys single/triple, Girls 4-in-1 or 5-in-1 (SPS/RLV).',
+    keywords: 'ahalya 4 sharing arundhathi 2 sharing grey id 4 in 1 5 in 1 sps rlv drive photos videos random allotment vani vihar',
+    summary: 'Random allotment: Boys Ahalya (4-sharing) / Arundhathi (2-sharing), Girls 4/5-in-1 (SPS/RLV) + Drive gallery.',
   },
   {
     id: 'topic-laundry-milk',
@@ -71,8 +71,8 @@ const CORE_TOPICS: SearchEntry[] = [
     title: 'Timetable, 1st Sem Subjects & Khaki Lab Uniform',
     sectionId: 'academics',
     chapter: '04 · Academics & GPA',
-    keywords: '8:45 5:15 6 hours khaki uniform black leather shoes civil mechanical chemistry physics',
-    summary: 'Daily 8:45–5:15 schedule, Khaki lab uniform + compulsory black leather shoes.',
+    keywords: '8:45 5:15 6 hours eng140 cse111 mat154 cse101r01 phy101r02 chy101r01 eee101r02 eie101r02 mec102 civ103 mec103 group i ii credits khaki uniform black leather shoes',
+    summary: 'Daily 8:45–5:15 schedule, full 1st-sem subjects table (20/21 credits), and Khaki lab uniform.',
   },
   {
     id: 'topic-cia-cgpa',
@@ -84,11 +84,11 @@ const CORE_TOPICS: SearchEntry[] = [
   },
   {
     id: 'topic-80-attendance',
-    title: '80% Attendance Rule & Fine Thresholds',
+    title: '75% Per-Course Attendance Rule & Condonation Tiers',
     sectionId: 'academics',
     chapter: '04 · Academics & GPA',
-    keywords: '80% 75% 1000 fine hostel privileges repeat semester bunk etiquette',
-    summary: '80% required, 75–80% ₹1,000 fine + hostel privileges revoked, <75% repeat.',
+    keywords: '75% 70% 65% 60% condonation fee caution deposit special classes mooc repeat semester jan 28 2026 bunk etiquette',
+    summary: '75% per course (effective Jan 28, 2026): 70–74% condonation, 65–69% + deposit, 60–64% special classes, <60% MOOC/repeat.',
   },
   {
     id: 'topic-laptop-apps',

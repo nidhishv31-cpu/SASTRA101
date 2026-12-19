@@ -3,41 +3,64 @@ import { AlertTriangle, CheckCircle2, OctagonAlert } from 'lucide-react';
 
 export function AttendanceVisualizer() {
   const [totalClasses, setTotalClasses] = useState(60);
-  const [attendedClasses, setAttendedClasses] = useState(50);
+  const [attendedClasses, setAttendedClasses] = useState(48);
 
   const safeTotal = Math.max(1, totalClasses);
   const safeAttended = Math.min(safeTotal, Math.max(0, attendedClasses));
   const percent = (safeAttended / safeTotal) * 100;
 
-  const status = percent >= 80 ? 'safe' : percent >= 75 ? 'warning' : 'danger';
+  const status =
+    percent >= 75
+      ? 'safe'
+      : percent >= 70
+        ? 'condonation'
+        : percent >= 65
+          ? 'deposit'
+          : percent >= 60
+            ? 'special'
+            : 'danger';
 
-  const classesNeeded = percent < 80 ? Math.ceil((0.8 * safeTotal - safeAttended) / 0.2) : 0;
-  const safeBunks = percent >= 80 ? Math.floor(safeAttended / 0.8 - safeTotal) : 0;
+  const classesNeeded = percent < 75 ? Math.ceil((0.75 * safeTotal - safeAttended) / 0.25) : 0;
+  const safeBunks = percent >= 75 ? Math.floor(safeAttended / 0.75 - safeTotal) : 0;
 
   const statusConfig = {
     safe: {
-      label: 'Clear of penalties (≥ 80%)',
+      label: 'Clear of condonation (≥ 75%)',
       toneBg: 'var(--status-success-soft)',
       toneInk: 'var(--status-success)',
       Icon: CheckCircle2,
       message:
         safeBunks > 0
-          ? `You meet the 80% mandate and have a buffer of ${safeBunks} class${safeBunks === 1 ? '' : 'es'} before dropping below 80%.`
-          : 'You are right on the 80% threshold — attend the next class to keep your margin.',
+          ? `You meet the 75% per-course minimum with a buffer of ${safeBunks} class${safeBunks === 1 ? '' : 'es'} before dropping into condonation.`
+          : 'You are right on the 75% per-course threshold — attend the next class to keep your margin.',
     },
-    warning: {
-      label: 'Condonation zone (75% – 79.9%)',
+    condonation: {
+      label: 'Condonation tier (70% – 74%)',
       toneBg: 'var(--status-warning-soft)',
       toneInk: 'var(--status-warning)',
       Icon: AlertTriangle,
-      message: `₹1,000 fine + hostel privileges removed if semester ends here. Attend the next ${classesNeeded} consecutive class${classesNeeded === 1 ? '' : 'es'} to recover 80%.`,
+      message: `Permitted for end-semester exams by paying the condonation fee per course. Attend ${classesNeeded} consecutive class${classesNeeded === 1 ? '' : 'es'} to reach 75%.`,
     },
-    danger: {
-      label: 'Detention risk (< 75%)',
+    deposit: {
+      label: 'Fee + deposit tier (65% – 69%)',
+      toneBg: 'var(--status-warning-soft)',
+      toneInk: 'var(--status-warning)',
+      Icon: AlertTriangle,
+      message: `Permitted by paying the condonation fee per course plus a caution deposit. Attend ${classesNeeded} consecutive class${classesNeeded === 1 ? '' : 'es'} to recover 75%.`,
+    },
+    special: {
+      label: 'Special classes tier (60% – 64%)',
       toneBg: 'var(--status-danger-soft)',
       toneInk: 'var(--status-danger)',
       Icon: OctagonAlert,
-      message: `Below 75% requires paying the semester fee again and reapplying. Attend ${classesNeeded} consecutive class${classesNeeded === 1 ? '' : 'es'} to climb back to 80%.`,
+      message: `Permitted only after attending special classes, paying the condonation fee per course, plus a caution deposit. Attend ${classesNeeded} consecutive class${classesNeeded === 1 ? '' : 'es'} to reach 75%.`,
+    },
+    danger: {
+      label: 'Critical (< 60%)',
+      toneBg: 'var(--status-danger-soft)',
+      toneInk: 'var(--status-danger)',
+      Icon: OctagonAlert,
+      message: `Must complete an approved MOOC course next semester (+ condonation fee + caution deposit) or repeat the semester next academic year (losing 1 year). Attend ${classesNeeded} consecutive class${classesNeeded === 1 ? '' : 'es'} to recover 75%.`,
     },
   }[status];
 
@@ -48,10 +71,12 @@ export function AttendanceVisualizer() {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h3 className="text-lg font-semibold text-[var(--text-primary)]">
-            80% attendance threshold simulator
+            75% per-course attendance simulator
           </h3>
           <p className="mt-1 text-sm text-[var(--text-secondary)]">
-            Test your attendance standing against SASTRA&apos;s three official policy zones.
+            Effective Jan 28, 2026: minimum 75% attendance is required in{' '}
+            <strong className="text-[var(--text-primary)]">each course</strong>. Test your standing
+            against all five official tiers.
           </p>
         </div>
 
@@ -99,7 +124,7 @@ export function AttendanceVisualizer() {
             id="att-total"
             type="range"
             min={10}
-            max={180}
+            max={120}
             value={safeTotal}
             aria-valuetext={`${safeTotal} total classes held (${percent.toFixed(1)}% attendance)`}
             onChange={(e) => {
@@ -112,7 +137,7 @@ export function AttendanceVisualizer() {
         </div>
       </div>
 
-      {/* Visual gauge with 75% and 80% markers */}
+      {/* Visual gauge with 60%, 65%, 70%, 75% markers */}
       <div className="mt-5">
         <div className="flex items-baseline justify-between">
           <span className="text-xs font-medium text-[var(--text-muted)]">Current percentage</span>
@@ -123,7 +148,7 @@ export function AttendanceVisualizer() {
 
         <div
           role="meter"
-          aria-label="Attendance percentage"
+          aria-label="Course attendance percentage"
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={Number(percent.toFixed(1))}
@@ -137,22 +162,25 @@ export function AttendanceVisualizer() {
               background: statusConfig.toneInk,
             }}
           />
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute top-0 bottom-0 w-0.5 bg-[var(--text-primary)]/45"
-            style={{ left: '75%' }}
-          />
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute top-0 bottom-0 w-0.5 bg-[var(--text-primary)]/75"
-            style={{ left: '80%' }}
-          />
+          {[60, 65, 70, 75].map((mark) => (
+            <span
+              key={mark}
+              aria-hidden="true"
+              className="pointer-events-none absolute top-0 bottom-0 w-0.5"
+              style={{
+                left: `${mark}%`,
+                background:
+                  mark === 75
+                    ? 'color-mix(in srgb, var(--text-primary) 78%, transparent)'
+                    : 'color-mix(in srgb, var(--text-primary) 34%, transparent)',
+              }}
+            />
+          ))}
         </div>
 
         <div className="mono-data relative mt-1.5 flex justify-between text-[11px] text-[var(--text-muted)]">
           <span>0%</span>
-          <span className="pl-12">75% cutoff</span>
-          <span>80% required</span>
+          <span className="pl-10">60% · 65% · 70% · 75% min</span>
           <span>100%</span>
         </div>
       </div>
@@ -169,26 +197,42 @@ export function AttendanceVisualizer() {
         {statusConfig.message}
       </p>
 
-      {/* Static policy cards */}
-      <dl className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-subtle)] p-3.5">
-          <dt className="mono-data text-xs font-semibold text-[var(--status-success)]">≥ 80%</dt>
+      {/* Policy breakdown */}
+      <dl className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-subtle)] p-3">
+          <dt className="mono-data text-xs font-semibold text-[var(--status-success)]">≥ 75%</dt>
           <dd className="mt-1 text-xs text-[var(--text-secondary)]">
-            Required overall attendance. Eligible for end-sem exams without fines.
+            Clear for end-sem exams without condonation.
           </dd>
         </div>
-        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-subtle)] p-3.5">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-subtle)] p-3">
           <dt className="mono-data text-xs font-semibold text-[var(--status-warning)]">
-            75% – 80%
+            70% – 74%
           </dt>
           <dd className="mt-1 text-xs text-[var(--text-secondary)]">
-            ₹1,000 fine plus removal of hostel privileges.
+            Condonation fee per course.
           </dd>
         </div>
-        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-subtle)] p-3.5">
-          <dt className="mono-data text-xs font-semibold text-[var(--status-danger)]">&lt; 75%</dt>
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-subtle)] p-3">
+          <dt className="mono-data text-xs font-semibold text-[var(--status-warning)]">
+            65% – 69%
+          </dt>
           <dd className="mt-1 text-xs text-[var(--text-secondary)]">
-            Must pay the semester fee again and reapply.
+            Condonation fee per course + caution deposit.
+          </dd>
+        </div>
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-subtle)] p-3">
+          <dt className="mono-data text-xs font-semibold text-[var(--status-danger)]">
+            60% – 64%
+          </dt>
+          <dd className="mt-1 text-xs text-[var(--text-secondary)]">
+            Special classes + condonation fee + caution deposit.
+          </dd>
+        </div>
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-subtle)] p-3">
+          <dt className="mono-data text-xs font-semibold text-[var(--status-danger)]">&lt; 60%</dt>
+          <dd className="mt-1 text-xs text-[var(--text-secondary)]">
+            Approved MOOC next sem (+ fee &amp; deposit) or repeat the year.
           </dd>
         </div>
       </dl>
