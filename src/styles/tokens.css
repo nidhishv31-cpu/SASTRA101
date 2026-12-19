@@ -1,0 +1,479 @@
+/* ==========================================================================
+   SASTRA 101 Design System — "Thanjavur Sapphire & Gilded Bronze"
+   3-Tier Token Architecture: Primitive -> Semantic -> Component
+   Modern Theme Engine: color-scheme + light-dark() + <meta>/:has() + fallbacks
+   ========================================================================== */
+
+:root {
+  /* MANDATORY: base declaration stays light dark so system preference works without JS */
+  color-scheme: light dark;
+
+  &:has(> head > meta[name='color-scheme'][content='dark']) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name='color-scheme'][content='light']) {
+    color-scheme: light;
+  }
+
+  /* ------------------------------------------------------------------------
+     TIER 1: PRIMITIVE TOKENS
+     ------------------------------------------------------------------------ */
+  --p-white: #ffffff;
+  --p-alabaster-50: #fffdf5;
+  --p-stone-100: #fbf4df;
+  --p-slate-200: #efe4c6;
+  --p-slate-300: #dfd2ae;
+  --p-silver-400: #9ba8bf;
+  --p-slate-450: #96a5be;
+  --p-slate-550: #70624a;
+  --p-slate-600: #5c503b;
+  --p-slate-700: #3d3426;
+  --p-oxford-950: #1f1a11;
+
+  --p-pearl-100: #f5f5f7;
+  --p-ios-gray-400: #a1a1a6;
+  --p-ios-gray-450: #98989d;
+  --p-ios-overlay: #2c2c2e;
+  --p-ios-elevated: #1c1c1e;
+  --p-ios-subtle: #111113;
+  --p-ios-black: #000000;
+
+  --p-sapphire-50: #eff6ff;
+  --p-sapphire-300: #5eb2ff;
+  --p-sapphire-400: #2997ff;
+  --p-sapphire-500: #3b82f6;
+  --p-sapphire-600: #2563eb;
+  --p-sapphire-700: #1d4ed8;
+  --p-sapphire-800: #1e40af;
+  --p-sapphire-900: #1e3a8a;
+
+  --p-honey-600: #9a6000;
+  --p-honey-700: #7c4b00;
+  --p-honey-50: #fef9e7;
+
+  --p-bronze-50: #fef3c7;
+  --p-bronze-300: #fcd34d;
+  --p-bronze-400: #f2b84b;
+  --p-bronze-600: #b45309;
+  --p-bronze-700: #8a4500;
+  --p-bronze-800: #78350f;
+
+  --p-teal-50: #f0fdfa;
+  --p-teal-300: #5eead4;
+  --p-teal-400: #2dd4bf;
+  --p-teal-600: #0d9488;
+  --p-teal-700: #0f766e;
+
+  --p-crimson-50: #fff1f2;
+  --p-crimson-300: #fda4af;
+  --p-crimson-400: #fb7185;
+  --p-crimson-700: #be123c;
+  --p-crimson-800: #9f1239;
+
+  --p-indigo-50: #eef2ff;
+  --p-indigo-200: #c7d2fe;
+  --p-indigo-400: #818cf8;
+  --p-indigo-600: #4f46e5;
+  --p-indigo-700: #4338ca;
+
+  --p-emerald-50: #ecfdf5;
+  --p-emerald-300: #6ee7b7;
+  --p-emerald-400: #34d399;
+  --p-emerald-600: #059669;
+  --p-emerald-700: #047857;
+
+  --p-green-300: #86efac;
+  --p-green-400: #4ade80;
+  --p-green-600: #16a34a;
+  --p-green-800: #166534;
+
+  --p-sky-50: #f0f9ff;
+  --p-sky-300: #7dd3fc;
+  --p-sky-400: #38bdf8;
+  --p-sky-600: #0284c7;
+  --p-sky-700: #0369a1;
+
+  --p-pink-50: #fdf2f8;
+  --p-pink-300: #f9a8d4;
+  --p-pink-400: #f472b6;
+  --p-pink-600: #db2777;
+  --p-pink-800: #9d174d;
+
+  --p-orange-50: #fff7ed;
+  --p-orange-300: #fdba74;
+  --p-orange-400: #fb923c;
+  --p-orange-600: #ea580c;
+  --p-orange-800: #9a3412;
+
+  --p-yellow-50: #fefce8;
+  --p-yellow-300: #fde047;
+  --p-yellow-400: #facc15;
+  --p-yellow-500: #eab308;
+  --p-yellow-800: #854d0e;
+
+  /* Typography Primitives */
+  --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* Fluid Type Scale */
+  --text-hero: clamp(2.45rem, 1.7rem + 3vw, 4.25rem);
+  --text-display: clamp(1.9rem, 1.45rem + 1.8vw, 2.85rem);
+  --text-h1: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);
+  --text-h2: clamp(1.225rem, 1.1rem + 0.55vw, 1.55rem);
+  --text-h3: clamp(1.025rem, 0.98rem + 0.25vw, 1.175rem);
+  --text-lead: clamp(1.025rem, 0.96rem + 0.3vw, 1.2rem);
+  --text-body: clamp(0.9375rem, 0.92rem + 0.1vw, 1rem);
+  --text-callout: 0.875rem;
+  --text-caption: 0.75rem;
+  --text-mono: 0.8125rem;
+
+  /* Hierarchical Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+
+  /* Motion & Spatial Curves */
+  --duration-micro: 150ms;
+  --duration-base: 260ms;
+  --duration-theme: 320ms;
+  --duration-emphasis: 480ms;
+
+  --ease-apple: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-spring: cubic-bezier(0.34, 1.32, 0.64, 1);
+  --ease-antigravity: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --theme-transition: background-color var(--duration-theme) var(--ease-apple),
+    color var(--duration-base) var(--ease-apple),
+    border-color var(--duration-theme) var(--ease-apple),
+    box-shadow var(--duration-theme) var(--ease-apple);
+
+  /* ------------------------------------------------------------------------
+     TIER 2: SEMANTIC TOKENS — Warm Ivory & Sunlit Yellow Light Baseline
+     ------------------------------------------------------------------------ */
+  --surface-canvas: var(--p-alabaster-50);
+  --surface-subtle: var(--p-stone-100);
+  --surface-elevated: var(--p-white);
+  --surface-overlay: #fffefa;
+  --surface-glass-nav: rgba(255, 253, 245, 0.84);
+  --surface-glass-panel: rgba(255, 255, 255, 0.82);
+  --surface-specular: rgba(255, 255, 255, 0.92);
+
+  --text-primary: var(--p-oxford-950);
+  --text-secondary: var(--p-slate-600);
+  --text-muted: var(--p-slate-550);
+  --text-on-accent: var(--p-white);
+
+  --accent-primary: var(--p-honey-600);
+  --accent-primary-hover: var(--p-honey-700);
+  --accent-primary-soft: rgba(217, 155, 20, 0.16);
+
+  --accent-prestige: var(--p-bronze-600);
+  --accent-prestige-ink: var(--p-bronze-700);
+  --accent-prestige-soft: rgba(234, 179, 8, 0.18);
+
+  --status-success: var(--p-teal-700);
+  --status-success-soft: rgba(15, 118, 110, 0.10);
+  --status-warning: var(--p-bronze-700);
+  --status-warning-soft: rgba(217, 155, 20, 0.16);
+  --status-danger: var(--p-crimson-700);
+  --status-danger-soft: rgba(190, 18, 60, 0.09);
+
+  --border-subtle: rgba(120, 86, 18, 0.09);
+  --border-card: rgba(120, 86, 18, 0.13);
+  --border-strong: rgba(120, 86, 18, 0.24);
+  --border-input: #7a6a4f;
+  --border-glass: rgba(120, 86, 18, 0.11);
+  --focus-ring: 0 0 0 3px rgba(154, 96, 0, 0.34);
+
+  --shadow-card: 0 1px 2px rgba(82, 58, 12, 0.05), 0 4px 14px -2px rgba(102, 72, 16, 0.07);
+  --shadow-card-hover: 0 3px 8px rgba(82, 58, 12, 0.08), 0 14px 28px -6px rgba(102, 72, 16, 0.12);
+  --shadow-popover: 0 8px 24px rgba(82, 58, 12, 0.10), 0 20px 44px -8px rgba(102, 72, 16, 0.14);
+  --shadow-float: 0 12px 32px -6px rgba(82, 58, 12, 0.12), 0 2px 6px rgba(82, 58, 12, 0.05);
+
+  --scrollbar-track: #fbf4df;
+  --scrollbar-thumb: #9c8a6b;
+
+  /* ------------------------------------------------------------------------
+     TIER 3: COMPONENT TOKENS (Cards, Zone Badges, 7 ID Card Lanyards)
+     ------------------------------------------------------------------------ */
+  --card-bg: var(--surface-elevated);
+  --card-border: var(--border-card);
+  --card-shadow: var(--shadow-card);
+
+  /* Campus Map Zone Badges */
+  --badge-zone-academic-bg: var(--p-sapphire-50);
+  --badge-zone-academic-ink: var(--p-sapphire-800);
+  --badge-zone-academic-border: rgba(29, 78, 216, 0.24);
+  --badge-zone-academic-pin: var(--p-sapphire-700);
+
+  --badge-zone-research-bg: var(--p-indigo-50);
+  --badge-zone-research-ink: var(--p-indigo-700);
+  --badge-zone-research-border: rgba(67, 56, 202, 0.24);
+  --badge-zone-research-pin: var(--p-indigo-600);
+
+  --badge-zone-hostel-bg: var(--p-emerald-50);
+  --badge-zone-hostel-ink: var(--p-emerald-700);
+  --badge-zone-hostel-border: rgba(4, 120, 87, 0.24);
+  --badge-zone-hostel-pin: var(--p-emerald-600);
+
+  --badge-zone-admin-bg: var(--p-bronze-50);
+  --badge-zone-admin-ink: var(--p-bronze-800);
+  --badge-zone-admin-border: rgba(180, 83, 9, 0.28);
+  --badge-zone-admin-pin: var(--p-bronze-600);
+
+  --badge-zone-life-bg: var(--p-teal-50);
+  --badge-zone-life-ink: var(--p-teal-700);
+  --badge-zone-life-border: rgba(15, 118, 110, 0.25);
+  --badge-zone-life-pin: var(--p-teal-600);
+
+  --badge-zone-landmark-bg: var(--p-crimson-50);
+  --badge-zone-landmark-ink: var(--p-crimson-800);
+  --badge-zone-landmark-border: rgba(190, 18, 60, 0.24);
+  --badge-zone-landmark-pin: var(--p-crimson-700);
+
+  /* 7 ID Card Lanyard Tokens */
+  --lanyard-green-swatch: var(--p-green-600);
+  --lanyard-green-bg: var(--p-emerald-50);
+  --lanyard-green-ink: var(--p-green-800);
+  --lanyard-green-border: rgba(22, 163, 74, 0.28);
+
+  --lanyard-blue-swatch: var(--p-sky-600);
+  --lanyard-blue-bg: var(--p-sky-50);
+  --lanyard-blue-ink: var(--p-sky-700);
+  --lanyard-blue-border: rgba(2, 132, 199, 0.28);
+
+  --lanyard-pink-swatch: var(--p-pink-600);
+  --lanyard-pink-bg: var(--p-pink-50);
+  --lanyard-pink-ink: var(--p-pink-800);
+  --lanyard-pink-border: rgba(219, 39, 119, 0.26);
+
+  --lanyard-grey-swatch: #64748b;
+  --lanyard-grey-bg: var(--p-pearl-100);
+  --lanyard-grey-ink: var(--p-slate-700);
+  --lanyard-grey-border: rgba(100, 116, 139, 0.30);
+
+  --lanyard-navy-swatch: var(--p-sapphire-900);
+  --lanyard-navy-bg: var(--p-indigo-50);
+  --lanyard-navy-ink: var(--p-sapphire-900);
+  --lanyard-navy-border: rgba(30, 58, 138, 0.28);
+
+  --lanyard-orange-swatch: var(--p-orange-600);
+  --lanyard-orange-bg: var(--p-orange-50);
+  --lanyard-orange-ink: var(--p-orange-800);
+  --lanyard-orange-border: rgba(234, 88, 12, 0.28);
+
+  --lanyard-yellow-swatch: var(--p-yellow-500);
+  --lanyard-yellow-bg: var(--p-yellow-50);
+  --lanyard-yellow-ink: var(--p-yellow-800);
+  --lanyard-yellow-border: rgba(202, 138, 4, 0.34);
+
+  accent-color: var(--accent-primary);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+/* Fallback for browsers without light-dark() + dark shadow tokens */
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name='color-scheme'][content='light'])) {
+    --surface-canvas: var(--p-ios-black);
+    --surface-subtle: var(--p-ios-subtle);
+    --surface-elevated: var(--p-ios-elevated);
+    --surface-overlay: var(--p-ios-overlay);
+    --surface-glass-nav: rgba(0, 0, 0, 0.78);
+    --surface-glass-panel: rgba(28, 28, 30, 0.78);
+    --surface-specular: rgba(255, 255, 255, 0.08);
+
+    --text-primary: var(--p-pearl-100);
+    --text-secondary: var(--p-ios-gray-400);
+    --text-muted: var(--p-ios-gray-450);
+    --text-on-accent: var(--p-ios-black);
+
+    --accent-primary: var(--p-sapphire-400);
+    --accent-primary-hover: var(--p-sapphire-300);
+    --accent-primary-soft: rgba(41, 151, 255, 0.16);
+
+    --accent-prestige: var(--p-bronze-400);
+    --accent-prestige-ink: var(--p-bronze-400);
+    --accent-prestige-soft: rgba(242, 184, 75, 0.15);
+
+    --status-success: var(--p-teal-400);
+    --status-success-soft: rgba(45, 212, 191, 0.15);
+    --status-warning: var(--p-bronze-400);
+    --status-warning-soft: rgba(242, 184, 75, 0.15);
+    --status-danger: var(--p-crimson-400);
+    --status-danger-soft: rgba(251, 113, 133, 0.15);
+
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-card: rgba(255, 255, 255, 0.11);
+    --border-strong: rgba(255, 255, 255, 0.20);
+    --border-input: #8e8e93;
+    --border-glass: rgba(255, 255, 255, 0.10);
+    --focus-ring: 0 0 0 3px rgba(41, 151, 255, 0.45);
+
+    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.50), 0 6px 18px -2px rgba(0, 0, 0, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.60), 0 18px 34px -6px rgba(0, 0, 0, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.11);
+    --shadow-popover: 0 8px 24px rgba(0, 0, 0, 0.65), 0 24px 48px -10px rgba(0, 0, 0, 0.70),
+      inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    --shadow-float: 0 14px 36px -6px rgba(0, 0, 0, 0.62),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+}
+
+:root:has(> head > meta[name='color-scheme'][content='dark']) {
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.50), 0 6px 18px -2px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.60), 0 18px 34px -6px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.11);
+  --shadow-popover: 0 8px 24px rgba(0, 0, 0, 0.65), 0 24px 48px -10px rgba(0, 0, 0, 0.70),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  --shadow-float: 0 14px 36px -6px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Modern light-dark() single source of truth */
+@supports (color: light-dark(white, black)) {
+  :root {
+    --surface-canvas: light-dark(var(--p-alabaster-50), var(--p-ios-black));
+    --surface-subtle: light-dark(var(--p-stone-100), var(--p-ios-subtle));
+    --surface-elevated: light-dark(var(--p-white), var(--p-ios-elevated));
+    --surface-overlay: light-dark(#fffefa, var(--p-ios-overlay));
+    --surface-glass-nav: light-dark(rgba(255, 253, 245, 0.84), rgba(0, 0, 0, 0.78));
+    --surface-glass-panel: light-dark(rgba(255, 255, 255, 0.82), rgba(28, 28, 30, 0.78));
+    --surface-specular: light-dark(rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.08));
+
+    --text-primary: light-dark(var(--p-oxford-950), var(--p-pearl-100));
+    --text-secondary: light-dark(var(--p-slate-600), var(--p-ios-gray-400));
+    --text-muted: light-dark(var(--p-slate-550), var(--p-ios-gray-450));
+    --text-on-accent: light-dark(var(--p-white), var(--p-ios-black));
+
+    --accent-primary: light-dark(var(--p-honey-600), var(--p-sapphire-400));
+    --accent-primary-hover: light-dark(var(--p-honey-700), var(--p-sapphire-300));
+    --accent-primary-soft: light-dark(rgba(217, 155, 20, 0.16), rgba(41, 151, 255, 0.16));
+
+    --accent-prestige: light-dark(var(--p-bronze-600), var(--p-bronze-400));
+    --accent-prestige-ink: light-dark(var(--p-bronze-700), var(--p-bronze-400));
+    --accent-prestige-soft: light-dark(rgba(234, 179, 8, 0.18), rgba(242, 184, 75, 0.15));
+
+    --status-success: light-dark(var(--p-teal-700), var(--p-teal-400));
+    --status-success-soft: light-dark(rgba(15, 118, 110, 0.10), rgba(45, 212, 191, 0.15));
+    --status-warning: light-dark(var(--p-bronze-700), var(--p-bronze-400));
+    --status-warning-soft: light-dark(rgba(217, 155, 20, 0.16), rgba(242, 184, 75, 0.15));
+    --status-danger: light-dark(var(--p-crimson-700), var(--p-crimson-400));
+    --status-danger-soft: light-dark(rgba(190, 18, 60, 0.09), rgba(251, 113, 133, 0.15));
+
+    --border-subtle: light-dark(rgba(120, 86, 18, 0.09), rgba(255, 255, 255, 0.08));
+    --border-card: light-dark(rgba(120, 86, 18, 0.13), rgba(255, 255, 255, 0.11));
+    --border-strong: light-dark(rgba(120, 86, 18, 0.24), rgba(255, 255, 255, 0.20));
+    --border-input: light-dark(#7a6a4f, #8e8e93);
+    --border-glass: light-dark(rgba(120, 86, 18, 0.11), rgba(255, 255, 255, 0.10));
+    --focus-ring: 0 0 0 3px light-dark(rgba(154, 96, 0, 0.34), rgba(41, 151, 255, 0.45));
+
+    --scrollbar-track: light-dark(#fbf4df, #000000);
+    --scrollbar-thumb: light-dark(#9c8a6b, #525258);
+
+    --badge-zone-academic-bg: light-dark(var(--p-sapphire-50), rgba(96, 165, 250, 0.15));
+    --badge-zone-academic-ink: light-dark(var(--p-sapphire-800), var(--p-sapphire-300));
+    --badge-zone-academic-border: light-dark(rgba(29, 78, 216, 0.24), rgba(96, 165, 250, 0.32));
+    --badge-zone-academic-pin: light-dark(var(--p-sapphire-700), var(--p-sapphire-400));
+
+    --badge-zone-research-bg: light-dark(var(--p-indigo-50), rgba(129, 140, 248, 0.16));
+    --badge-zone-research-ink: light-dark(var(--p-indigo-700), var(--p-indigo-200));
+    --badge-zone-research-border: light-dark(rgba(67, 56, 202, 0.24), rgba(129, 140, 248, 0.32));
+    --badge-zone-research-pin: light-dark(var(--p-indigo-600), var(--p-indigo-400));
+
+    --badge-zone-hostel-bg: light-dark(var(--p-emerald-50), rgba(52, 211, 153, 0.14));
+    --badge-zone-hostel-ink: light-dark(var(--p-emerald-700), var(--p-emerald-300));
+    --badge-zone-hostel-border: light-dark(rgba(4, 120, 87, 0.24), rgba(52, 211, 153, 0.30));
+    --badge-zone-hostel-pin: light-dark(var(--p-emerald-600), var(--p-emerald-400));
+
+    --badge-zone-admin-bg: light-dark(var(--p-bronze-50), rgba(242, 184, 75, 0.15));
+    --badge-zone-admin-ink: light-dark(var(--p-bronze-800), var(--p-bronze-300));
+    --badge-zone-admin-border: light-dark(rgba(180, 83, 9, 0.28), rgba(242, 184, 75, 0.32));
+    --badge-zone-admin-pin: light-dark(var(--p-bronze-600), var(--p-bronze-400));
+
+    --badge-zone-life-bg: light-dark(var(--p-teal-50), rgba(45, 212, 191, 0.14));
+    --badge-zone-life-ink: light-dark(var(--p-teal-700), var(--p-teal-300));
+    --badge-zone-life-border: light-dark(rgba(15, 118, 110, 0.25), rgba(45, 212, 191, 0.30));
+    --badge-zone-life-pin: light-dark(var(--p-teal-600), var(--p-teal-400));
+
+    --badge-zone-landmark-bg: light-dark(var(--p-crimson-50), rgba(251, 113, 133, 0.15));
+    --badge-zone-landmark-ink: light-dark(var(--p-crimson-800), var(--p-crimson-300));
+    --badge-zone-landmark-border: light-dark(rgba(190, 18, 60, 0.24), rgba(251, 113, 133, 0.32));
+    --badge-zone-landmark-pin: light-dark(var(--p-crimson-700), var(--p-crimson-400));
+
+    --lanyard-green-swatch: light-dark(var(--p-green-600), var(--p-green-400));
+    --lanyard-green-bg: light-dark(var(--p-emerald-50), rgba(74, 222, 128, 0.14));
+    --lanyard-green-ink: light-dark(var(--p-green-800), var(--p-green-300));
+    --lanyard-green-border: light-dark(rgba(22, 163, 74, 0.28), rgba(74, 222, 128, 0.32));
+
+    --lanyard-blue-swatch: light-dark(var(--p-sky-600), var(--p-sky-400));
+    --lanyard-blue-bg: light-dark(var(--p-sky-50), rgba(56, 189, 248, 0.15));
+    --lanyard-blue-ink: light-dark(var(--p-sky-700), var(--p-sky-300));
+    --lanyard-blue-border: light-dark(rgba(2, 132, 199, 0.28), rgba(56, 189, 248, 0.32));
+
+    --lanyard-pink-swatch: light-dark(var(--p-pink-600), var(--p-pink-400));
+    --lanyard-pink-bg: light-dark(var(--p-pink-50), rgba(244, 114, 182, 0.15));
+    --lanyard-pink-ink: light-dark(var(--p-pink-800), var(--p-pink-300));
+    --lanyard-pink-border: light-dark(rgba(219, 39, 119, 0.26), rgba(244, 114, 182, 0.32));
+
+    --lanyard-grey-swatch: light-dark(#64748b, #94a3b8);
+    --lanyard-grey-bg: light-dark(var(--p-pearl-100), rgba(148, 163, 184, 0.16));
+    --lanyard-grey-ink: light-dark(var(--p-slate-700), var(--p-slate-300));
+    --lanyard-grey-border: light-dark(rgba(100, 116, 139, 0.30), rgba(148, 163, 184, 0.34));
+
+    --lanyard-navy-swatch: light-dark(var(--p-sapphire-900), var(--p-sapphire-500));
+    --lanyard-navy-bg: light-dark(var(--p-indigo-50), rgba(99, 102, 241, 0.18));
+    --lanyard-navy-ink: light-dark(var(--p-sapphire-900), #bfdbfe);
+    --lanyard-navy-border: light-dark(rgba(30, 58, 138, 0.28), rgba(129, 140, 248, 0.36));
+
+    --lanyard-orange-swatch: light-dark(var(--p-orange-600), var(--p-orange-400));
+    --lanyard-orange-bg: light-dark(var(--p-orange-50), rgba(251, 146, 60, 0.15));
+    --lanyard-orange-ink: light-dark(var(--p-orange-800), var(--p-orange-300));
+    --lanyard-orange-border: light-dark(rgba(234, 88, 12, 0.28), rgba(251, 146, 60, 0.32));
+
+    --lanyard-yellow-swatch: light-dark(var(--p-yellow-500), var(--p-yellow-400));
+    --lanyard-yellow-bg: light-dark(var(--p-yellow-50), rgba(250, 204, 21, 0.14));
+    --lanyard-yellow-ink: light-dark(var(--p-yellow-800), var(--p-yellow-300));
+    --lanyard-yellow-border: light-dark(rgba(202, 138, 4, 0.34), rgba(250, 204, 21, 0.32));
+  }
+}
+
+/* Theme toggle icon visibility driven purely by CSS (<meta> + OS preference) */
+.theme-opt-light {
+  display: none;
+}
+
+.theme-opt-dark {
+  display: inline-flex;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name='color-scheme'][content='light'])) .theme-opt-light {
+    display: inline-flex;
+  }
+
+  :root:not(:has(> head > meta[name='color-scheme'][content='light'])) .theme-opt-dark {
+    display: none;
+  }
+}
+
+:root:has(> head > meta[name='color-scheme'][content='dark']) .theme-opt-light {
+  display: inline-flex;
+}
+
+:root:has(> head > meta[name='color-scheme'][content='dark']) .theme-opt-dark {
+  display: none;
+}
+
+:root:has(> head > meta[name='color-scheme'][content='light']) .theme-opt-light {
+  display: none;
+}
+
+:root:has(> head > meta[name='color-scheme'][content='light']) .theme-opt-dark {
+  display: inline-flex;
+}

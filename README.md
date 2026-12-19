@@ -1,0 +1,40 @@
+# SASTRA 101 — Student Orientation & Campus Handbook
+
+A structured, interactive freshman orientation and survival handbook website for **SASTRA Deemed University, Thanjavur**, built from the community-maintained [`lonepo/SASTRA101`](https://github.com/lonepo/SASTRA101) repository.
+
+**Live Site:** [https://sastra101.vercel.app](https://sastra101.vercel.app)
+
+## Features
+
+- **7 Structured Chapters**: Before Arrival, Hostel Life & Rules, Campus Map & ID Cards, Academics & Grading, Digital Ecosystem & CUB Banking, Dining/Sports/Wi-Fi, and Campus Culture & Advice.
+- **Interactive 3D Orientation Pass**: GSAP pointer-tilt hero pass synchronized live with packing readiness and active hostel track.
+- **Persistent Packing & Document Checklist**: 24 items across 5 categories with an SVG progress ring saved in `localStorage`.
+- **Synced Boys / Girls Track Switcher**: Dynamically switches room allotments, reference photos, biometric roll-call windows, outings, dress rules, and SAC Gym timings.
+- **Searchable 33-Location Campus Directory & 7 ID Card Codes**: Zone-filtered directory table, clickable high-res `<dialog>` map lightbox, and direct `locate.sastra.edu` link.
+- **Live SGPA / CGPA Estimator & 80% Attendance Simulator**: Interactive credit-weighted GPA builder and visual policy threshold gauge (`≥80%`, `75–80%`, `<75%`).
+- **Instant `Ctrl+K` Command Palette**: Keyboard-accessible search across all handbook topics and campus blocks.
+- **Dual Adaptive Themes**: Warm ivory & sunlit yellow Light Mode + true iOS OLED black (`#000000`) Dark Mode with zero-FOUC persistence.
+
+## Tech Stack
+
+- React 19 + TypeScript + Vite
+- Tailwind CSS v4 + 3-tier CSS custom property token system (`light-dark()`)
+- GSAP + ScrollTrigger
+- Lucide React icons
+
+## Local Development
+
+```bash
+npm install
+npm run dev
+```
+
+Build for production:
+
+```bash
+npm run build
+```
+
+## Attribution & Disclaimer
+
+This is an **unofficial student handbook** based on [`lonepo/SASTRA101`](https://github.com/lonepo/SASTRA101), compiled from student experiences by Gautam & the HOLA FRESHERS group (MIT License). Verify critical academic dates and policies with official university circulars.
