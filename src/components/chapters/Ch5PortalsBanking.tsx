@@ -77,7 +77,7 @@ export function Ch5PortalsBanking() {
               </p>
               <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3">
                 {[
-                  { name: 'Sastranet', note: 'Newer app with broad features' },
+                  { name: 'sastranet', note: 'Newer app with broad features' },
                   { name: 'Studentverse', note: 'Campus utilities' },
                   { name: 'Sastra Home', note: 'Study materials & updates' },
                 ].map((app) => (

@@ -93,6 +93,7 @@ export interface StudentApp {
   id: string;
   name: string;
   description: string;
+  category: 'official' | 'student';
   badge?: string;
   androidUrl: string;
   iosUrl?: string;
@@ -100,24 +101,27 @@ export interface StudentApp {
 
 export const STUDENT_APPS: StudentApp[] = [
   {
-    id: 'sastranet',
-    name: 'Sastranet',
-    description: 'Feature-rich campus companion app for schedules, materials, and student utilities — also hosts Material Hub.',
-    androidUrl: 'https://play.google.com/store/apps/details?id=com.ahmedbaari.sastranet',
-    iosUrl: 'https://apps.apple.com/in/app/sastranet/id6759800600',
-  },
-  {
     id: 'student-portal',
     name: 'SASTRA Student Portal',
     description: 'Official SASTRA student portal app for mobile access to academics, attendance, and updates.',
+    category: 'official',
     badge: 'Official',
     androidUrl: 'https://play.google.com/store/apps/details?id=com.sastra.studentportal',
     iosUrl: 'https://apps.apple.com/in/app/sastra-student-portal/id6758596646',
   },
   {
+    id: 'sastranet',
+    name: 'sastranet',
+    description: 'Feature-rich campus companion app for schedules, materials, and student utilities — also hosts Material Hub.',
+    category: 'student',
+    androidUrl: 'https://play.google.com/store/apps/details?id=com.ahmedbaari.sastranet',
+    iosUrl: 'https://apps.apple.com/in/app/sastranet/id6759800600',
+  },
+  {
     id: 'unify',
     name: 'Unify',
     description: 'Community-built SASTRA utility app bringing everyday student tools together in one place.',
+    category: 'student',
     androidUrl: 'https://play.google.com/store/apps/details?id=com.sastra.sastrax',
     iosUrl: 'https://apps.apple.com/in/app/unify-sastra/id6762518214',
   },
@@ -125,12 +129,14 @@ export const STUDENT_APPS: StudentApp[] = [
     id: 'studentverse',
     name: 'Studentverse',
     description: 'Student utility app for day-to-day campus tracking and resources.',
+    category: 'student',
     androidUrl: 'https://play.google.com/store/apps/details?id=com.dcs.homeversity',
   },
   {
     id: 'sastra-home',
     name: 'Sastra Home',
     description: 'Lightweight Android app for browsing study materials and quick campus checks.',
+    category: 'student',
     androidUrl: 'https://play.google.com/store/apps/details?id=com.sba.sastrahome',
   },
 ];

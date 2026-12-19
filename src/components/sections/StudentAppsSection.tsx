@@ -1,5 +1,5 @@
-import { BookMarked, ExternalLink, GitBranch, MessageSquarePlus, Smartphone } from 'lucide-react';
-import { REPO_LINKS, STUDENT_APPS } from '../../data/handbookData';
+import { BookMarked, ExternalLink, GitBranch, MessageSquarePlus, ShieldCheck, Smartphone } from 'lucide-react';
+import { REPO_LINKS, STUDENT_APPS, StudentApp } from '../../data/handbookData';
 
 function GooglePlayIcon() {
   return (
@@ -32,7 +32,75 @@ function AppleStoreIcon() {
   );
 }
 
+function AppCard({ app }: { app: StudentApp }) {
+  return (
+    <article className="surface-card flex flex-col justify-between gap-4 p-5">
+      <div>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h4 className="flex items-center gap-2 text-base font-semibold text-[var(--text-primary)]">
+            {app.category === 'official' ? (
+              <ShieldCheck
+                className="h-4 w-4 text-[var(--status-success)]"
+                aria-hidden="true"
+              />
+            ) : (
+              <Smartphone
+                className="h-4 w-4 text-[var(--accent-primary)]"
+                aria-hidden="true"
+              />
+            )}
+            {app.name}
+          </h4>
+          {app.badge && (
+            <span
+              className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
+              style={{
+                background: 'var(--status-success-soft)',
+                color: 'var(--status-success)',
+              }}
+            >
+              {app.badge}
+            </span>
+          )}
+        </div>
+        <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+          {app.description}
+        </p>
+      </div>
+
+      <div className="flex flex-wrap gap-2.5 pt-1">
+        <a
+          href={app.androidUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex h-10 items-center gap-2 rounded-xl border border-[var(--border-card)] bg-[var(--surface-subtle)] px-3.5 text-xs font-semibold text-[var(--text-primary)] no-underline transition hover:border-[var(--border-strong)] hover:bg-[var(--surface-canvas)]"
+        >
+          <GooglePlayIcon />
+          <span>Google Play</span>
+          <ExternalLink className="h-3 w-3 opacity-60" aria-hidden="true" />
+        </a>
+
+        {app.iosUrl && (
+          <a
+            href={app.iosUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex h-10 items-center gap-2 rounded-xl border border-[var(--border-card)] bg-[var(--surface-subtle)] px-3.5 text-xs font-semibold text-[var(--text-primary)] no-underline transition hover:border-[var(--border-strong)] hover:bg-[var(--surface-canvas)]"
+          >
+            <AppleStoreIcon />
+            <span>App Store</span>
+            <ExternalLink className="h-3 w-3 opacity-60" aria-hidden="true" />
+          </a>
+        )}
+      </div>
+    </article>
+  );
+}
+
 export function StudentAppsSection() {
+  const officialApps = STUDENT_APPS.filter((a) => a.category === 'official');
+  const studentMadeApps = STUDENT_APPS.filter((a) => a.category === 'student');
+
   return (
     <section
       id="apps-and-hub"
@@ -57,18 +125,18 @@ export function StudentAppsSection() {
           className="font-display font-medium tracking-[-0.02em] text-[var(--text-primary)]"
           style={{ fontSize: 'var(--text-display)', lineHeight: 1.12 }}
         >
-          Student-managed apps &amp; Material Hub
+          Campus apps &amp; Material Hub
         </h2>
         <p
           className="mt-3 text-[var(--text-secondary)]"
           style={{ fontSize: 'var(--text-lead)', lineHeight: 1.55 }}
         >
-          These mobile apps are built and managed by SASTRA students and community contributors.
-          Install them directly from Google Play or the Apple App Store.
+          Quick installation links for the official university portal app and community apps built
+          by SASTRA students.
         </p>
       </header>
 
-      <div className="space-y-6">
+      <div className="space-y-8">
         {/* Highlighted Material Hub Banner */}
         <div className="surface-card flex flex-wrap items-center justify-between gap-4 p-5 sm:p-6">
           <div className="flex max-w-[60ch] items-start gap-3.5">
@@ -111,66 +179,34 @@ export function StudentAppsSection() {
           </a>
         </div>
 
-        {/* All 5 Student Apps Grid */}
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {STUDENT_APPS.map((app) => (
-            <article
-              key={app.id}
-              className="surface-card flex flex-col justify-between gap-4 p-5"
-            >
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="flex items-center gap-2 text-base font-semibold text-[var(--text-primary)]">
-                    <Smartphone
-                      className="h-4 w-4 text-[var(--accent-primary)]"
-                      aria-hidden="true"
-                    />
-                    {app.name}
-                  </h3>
-                  {app.badge && (
-                    <span
-                      className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
-                      style={{
-                        background: 'var(--status-success-soft)',
-                        color: 'var(--status-success)',
-                      }}
-                    >
-                      {app.badge}
-                    </span>
-                  )}
-                </div>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-                  {app.description}
-                </p>
-              </div>
+        {/* Official App */}
+        <div className="space-y-3">
+          <div>
+            <h3 className="text-lg font-semibold text-[var(--text-primary)]">Official App</h3>
+            <p className="text-xs text-[var(--text-secondary)]">
+              Maintained by SASTRA Deemed University for official student portal access.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {officialApps.map((app) => (
+              <AppCard key={app.id} app={app} />
+            ))}
+          </div>
+        </div>
 
-              <div className="flex flex-wrap gap-2.5 pt-1">
-                <a
-                  href={app.androidUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex h-10 items-center gap-2 rounded-xl border border-[var(--border-card)] bg-[var(--surface-subtle)] px-3.5 text-xs font-semibold text-[var(--text-primary)] no-underline transition hover:border-[var(--border-strong)] hover:bg-[var(--surface-canvas)]"
-                >
-                  <GooglePlayIcon />
-                  <span>Google Play</span>
-                  <ExternalLink className="h-3 w-3 opacity-60" aria-hidden="true" />
-                </a>
-
-                {app.iosUrl && (
-                  <a
-                    href={app.iosUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex h-10 items-center gap-2 rounded-xl border border-[var(--border-card)] bg-[var(--surface-subtle)] px-3.5 text-xs font-semibold text-[var(--text-primary)] no-underline transition hover:border-[var(--border-strong)] hover:bg-[var(--surface-canvas)]"
-                  >
-                    <AppleStoreIcon />
-                    <span>App Store</span>
-                    <ExternalLink className="h-3 w-3 opacity-60" aria-hidden="true" />
-                  </a>
-                )}
-              </div>
-            </article>
-          ))}
+        {/* Student Made Apps */}
+        <div className="space-y-3">
+          <div>
+            <h3 className="text-lg font-semibold text-[var(--text-primary)]">Student Made Apps</h3>
+            <p className="text-xs text-[var(--text-secondary)]">
+              Independent apps built and managed by SASTRA students and community contributors.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {studentMadeApps.map((app) => (
+              <AppCard key={app.id} app={app} />
+            ))}
+          </div>
         </div>
 
         {/* Public Website Repo — Feedback & Change Requests */}
