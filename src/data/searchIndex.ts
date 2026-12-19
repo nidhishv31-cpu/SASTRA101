@@ -92,11 +92,11 @@ const CORE_TOPICS: SearchEntry[] = [
   },
   {
     id: 'topic-laptop-apps',
-    title: 'Laptop, FreeCAD, Phone Policy & Student Apps',
-    sectionId: 'portals-banking',
-    chapter: '05 · Portals & CUB',
-    keywords: 'laptop optional freecad mobile compiler phone silent classroom material hub sastranet studentverse sastra home',
-    summary: 'Laptop optional in 1st year, Google Classroom, Material Hub, and Android apps.',
+    title: 'Laptop, FreeCAD, Phone Policy, Material Hub & Student Apps',
+    sectionId: 'apps-and-hub',
+    chapter: 'Student apps & Hub',
+    keywords: 'laptop optional freecad mobile compiler phone silent classroom material hub sastranet student portal unify studentverse sastra home play store app store ios android',
+    summary: 'Updated Material Hub link plus Play Store / App Store links for Sastranet, Student Portal, Unify, Studentverse, and Sastra Home.',
   },
   {
     id: 'topic-swi-abc',

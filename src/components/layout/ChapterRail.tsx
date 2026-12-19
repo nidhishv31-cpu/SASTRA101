@@ -86,6 +86,7 @@ export function ChapterRail() {
               { label: 'Campus GPS (locate)', href: REPO_LINKS.locate },
               { label: 'Material Hub', href: REPO_LINKS.materialHub },
               { label: 'Sastra4you GPA Tool', href: REPO_LINKS.sastra4you },
+              { label: 'Website GitHub Repo', href: REPO_LINKS.siteRepo },
             ].map((item) => (
               <li key={item.label}>
                 <a

@@ -97,15 +97,21 @@ export function Ch5PortalsBanking() {
             </div>
           </div>
 
-          <div className="mt-5 border-t border-[var(--border-subtle)] pt-4">
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-4">
             <a
               href={REPO_LINKS.materialHub}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-primary)] no-underline hover:underline"
             >
-              Open Material Hub (linktr.ee/MaterialHub)
+              Open Material Hub (sastranet.sastra.edu/materialhub)
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+            <a
+              href="#apps-and-hub"
+              className="text-xs font-semibold text-[var(--text-secondary)] no-underline hover:text-[var(--accent-primary)] hover:underline"
+            >
+              Install student apps
             </a>
           </div>
         </div>

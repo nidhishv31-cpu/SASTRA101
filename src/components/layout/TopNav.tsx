@@ -84,7 +84,7 @@ export function TopNav() {
           </button>
 
           <a
-            href={REPO_LINKS.repo}
+            href={REPO_LINKS.siteRepo}
             target="_blank"
             rel="noreferrer"
             className="hidden h-10 items-center rounded-xl border border-[var(--border-card)] bg-[var(--surface-subtle)] px-3.5 text-sm font-medium text-[var(--text-primary)] no-underline transition hover:border-[var(--border-strong)] lg:inline-flex"

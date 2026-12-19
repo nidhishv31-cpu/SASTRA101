@@ -11,6 +11,7 @@ import { Ch4Academics } from './components/chapters/Ch4Academics';
 import { Ch5PortalsBanking } from './components/chapters/Ch5PortalsBanking';
 import { Ch6MessSportsInfra } from './components/chapters/Ch6MessSportsInfra';
 import { Ch7CultureGrowth } from './components/chapters/Ch7CultureGrowth';
+import { StudentAppsSection } from './components/sections/StudentAppsSection';
 import { ImageLightbox } from './components/widgets/ImageLightbox';
 import { CommandPalette } from './components/widgets/CommandPalette';
 
@@ -40,6 +41,7 @@ function HandbookShell() {
           <Ch5PortalsBanking />
           <Ch6MessSportsInfra />
           <Ch7CultureGrowth />
+          <StudentAppsSection />
         </main>
       </div>
 
