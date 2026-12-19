@@ -307,7 +307,11 @@ export const LAUNDRY_OPTIONS = [
 
 export const MESS_TIMINGS = [
   { meal: 'Breakfast', time: '7:00 – 8:15 AM', venue: 'Designated hostel mess' },
-  { meal: 'Lunch', time: '12:00 – 1:15 PM', venue: 'Working days: Boys at SAC · Girls in respective hostels' },
+  {
+    meal: 'Lunch',
+    time: '12:00 – 1:00 PM or 1:00 – 2:00 PM',
+    venue: 'Based on your timetable · Working days: Boys at SAC · Girls in respective hostels',
+  },
   { meal: 'Snacks', time: '4:30 – 5:00 PM', venue: 'Tea, coffee & light snacks' },
   { meal: 'Dinner', time: '7:00 – 8:15 PM', venue: 'Designated hostel mess' },
 ];
