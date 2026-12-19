@@ -127,19 +127,17 @@ export function StudentAppsSection() {
                     />
                     {app.name}
                   </h3>
-                  <span
-                    className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
-                    style={{
-                      background: app.inOriginalRepo
-                        ? 'var(--status-success-soft)'
-                        : 'var(--accent-prestige-soft)',
-                      color: app.inOriginalRepo
-                        ? 'var(--status-success)'
-                        : 'var(--accent-prestige-ink)',
-                    }}
-                  >
-                    {app.inOriginalRepo ? 'In SASTRA 101 guide' : 'Student-managed'}
-                  </span>
+                  {app.badge && (
+                    <span
+                      className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
+                      style={{
+                        background: 'var(--status-success-soft)',
+                        color: 'var(--status-success)',
+                      }}
+                    >
+                      {app.badge}
+                    </span>
+                  )}
                 </div>
                 <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
                   {app.description}
