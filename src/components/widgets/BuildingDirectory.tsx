@@ -42,10 +42,10 @@ export function BuildingDirectory() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3 className="text-lg font-semibold text-[var(--text-primary)]">
-                Campus buildings &amp; color-code directory
+                Campus buildings, hostels &amp; canteens directory
               </h3>
               <p className="mt-0.5 text-sm text-[var(--text-secondary)]">
-                Arranged alphabetically by building name for quick lookup.
+                Arranged alphabetically and color-matched to the 2026 4K campus map legend.
               </p>
             </div>
             <span
@@ -66,7 +66,7 @@ export function BuildingDirectory() {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Filter by building, department, or map color (e.g. VKJ, Gurunath, Library, Cyan)…"
+              placeholder="Filter by building, hostel, canteen, or legend color (e.g. VKJ, Vinaya, Shanmuga, Library)…"
               aria-label="Filter campus buildings"
               className="h-11 w-full rounded-xl border border-[var(--border-input)] bg-[var(--surface-subtle)] pr-4 pl-10 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
             />
@@ -109,7 +109,7 @@ export function BuildingDirectory() {
             <thead className="sticky top-0 z-10 bg-[var(--surface-subtle)] text-xs font-semibold text-[var(--text-secondary)]">
               <tr>
                 <th scope="col" className="border-b border-[var(--border-subtle)] px-5 py-3">
-                  Map color
+                  Map legend
                 </th>
                 <th scope="col" className="border-b border-[var(--border-subtle)] px-4 py-3">
                   Building

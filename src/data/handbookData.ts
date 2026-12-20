@@ -42,7 +42,7 @@ export const CHAPTERS: ChapterMeta[] = [
     number: '03',
     shortTitle: 'Campus & IDs',
     title: 'Campus directory & ID card guide',
-    subtitle: 'Color-coded campus map, searchable 33-location directory, and all seven ID lanyard codes.',
+    subtitle: '2026 4K labeled campus & Vinaya Hostel map, searchable alphabetical directory, and all seven ID lanyard codes.',
   },
   {
     id: 'academics',
@@ -199,9 +199,9 @@ export const REFERENCE_IMAGES: Record<string, ReferenceImage> = {
   },
   campusMap: {
     id: 'campusMap',
-    title: 'SASTRA Campus Color-Coded Map',
-    caption: 'Full campus layout zig-zagging from the Main Entrance through academic blocks, hostels, library, and research centers.',
-    src: 'https://github.com/user-attachments/assets/f624b75d-6e92-452a-8bf4-9d537517336d',
+    title: 'SASTRA Campus & Vinaya Hostel — 2026 4K Labeled Map',
+    caption: '4K top-down overview covering all academic blocks, inside-campus & Vinaya hostels (Blocks 1–3 across NH 83), campus canteens, and Trichy / Thanjavur highway directions. Click to inspect and zoom.',
+    src: '/maps/sastra-campus-4k-labeled.webp',
     category: 'Campus',
   },
   timetable: {

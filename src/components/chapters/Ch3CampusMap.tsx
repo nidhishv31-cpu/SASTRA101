@@ -7,9 +7,9 @@ import { ReferenceFigure } from '../widgets/ReferenceFigure';
 export function Ch3CampusMap() {
   return (
     <ChapterSection chapter={CHAPTERS[2]}>
-      {/* Full Campus Map visual + locate.sastra.edu GPS CTA */}
+      {/* Full 4K Labeled Campus Map visual + locate.sastra.edu GPS CTA */}
       <div className="space-y-4">
-        <ReferenceFigure image={REFERENCE_IMAGES.campusMap} aspectClass="aspect-[16/9]" />
+        <ReferenceFigure image={REFERENCE_IMAGES.campusMap} aspectClass="aspect-[4/3]" />
 
         <div className="surface-well flex flex-wrap items-center justify-between gap-4 p-4 sm:px-5">
           <div className="flex items-start gap-3">

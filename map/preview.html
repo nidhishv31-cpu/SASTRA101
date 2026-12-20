@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SASTRA Campus + Vinaya Hostel — 4K Map Preview</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        background: #0a0a0c;
+        color: #f5f5f7;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 24px;
+        background: rgba(10, 10, 12, 0.88);
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      .title h1 { font-size: 16px; font-weight: 600; }
+      .title p { font-size: 12px; color: #a1a1a6; margin-top: 2px; }
+      .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      button {
+        cursor: pointer;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: #1c1c1e;
+        color: #f5f5f7;
+        padding: 8px 14px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        transition: background 180ms ease, border-color 180ms ease;
+      }
+      button:hover { background: #2c2c2e; }
+      button.active {
+        background: #2997ff;
+        color: #000;
+        border-color: #2997ff;
+      }
+      main {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        overflow: auto;
+      }
+      .stage {
+        position: relative;
+        max-width: 100%;
+      }
+      .stage img {
+        display: block;
+        max-width: 100%;
+        max-height: calc(100vh - 110px);
+        width: auto;
+        height: auto;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+        cursor: zoom-in;
+      }
+      .stage.zoomed img {
+        max-width: none;
+        max-height: none;
+        width: 2800px;
+        cursor: zoom-out;
+      }
+      .meta {
+        text-align: center;
+        padding: 0 20px 18px;
+        font-size: 12px;
+        color: #a1a1a6;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="title">
+        <h1>SASTRA Campus + Opposite Vinaya Hostel — 2026 4K Top-Down Preview</h1>
+        <p id="subtitle">Labeled 4K Map (3840 × 2880) · 45 buildings, hostels &amp; canteens named · Click the map to toggle close-up zoom</p>
+      </div>
+      <div class="controls">
+        <button id="btn-labeled" class="active" type="button">Labeled 4K (3840×2880)</button>
+        <button id="btn-16x9" type="button">Clean 16:9 UHD</button>
+        <button id="btn-tight" type="button">Clean Tight 4:3</button>
+        <button id="btn-zoom" type="button">Zoom In</button>
+      </div>
+    </header>
+    <main>
+      <div id="stage" class="stage">
+        <img id="preview-img" src="./sastra-campus-4k-labeled.webp" alt="SASTRA Campus and Vinaya Hostel 4K Labeled Satellite Overview" />
+      </div>
+    </main>
+    <div class="meta">
+      Preview served from <code>map/</code> only — main website files and Vercel deployment have not been touched.
+    </div>
+    <script>
+      const img = document.getElementById('preview-img');
+      const stage = document.getElementById('stage');
+      const subtitle = document.getElementById('subtitle');
+      const btnLabeled = document.getElementById('btn-labeled');
+      const btn16x9 = document.getElementById('btn-16x9');
+      const btnTight = document.getElementById('btn-tight');
+      const btnZoom = document.getElementById('btn-zoom');
+
+      const modes = {
+        labeled: {
+          src: './sastra-campus-4k-labeled.webp',
+          subtitle: 'Labeled 4K Map (3840 × 2880) · 45 buildings, hostels & canteens named · Click the map to toggle close-up zoom',
+          btn: btnLabeled,
+        },
+        '16x9': {
+          src: './sastra-campus-4k-16x9.webp',
+          subtitle: 'Clean 16:9 UHD 4K (3840 × 2160) · Click the map to toggle close-up zoom',
+          btn: btn16x9,
+        },
+        tight: {
+          src: './sastra-campus-4k-tight.webp',
+          subtitle: 'Clean Tight 4:3 4K (3840 × 2880) · Click the map to toggle close-up zoom',
+          btn: btnTight,
+        },
+      };
+
+      function setMode(mode) {
+        const cfg = modes[mode] || modes.labeled;
+        img.src = cfg.src;
+        subtitle.textContent = cfg.subtitle;
+        [btnLabeled, btn16x9, btnTight].forEach((b) => b.classList.remove('active'));
+        cfg.btn.classList.add('active');
+      }
+
+      function toggleZoom() {
+        const z = stage.classList.toggle('zoomed');
+        btnZoom.textContent = z ? 'Fit to Screen' : 'Zoom In';
+      }
+
+      btnLabeled.addEventListener('click', () => setMode('labeled'));
+      btn16x9.addEventListener('click', () => setMode('16x9'));
+      btnTight.addEventListener('click', () => setMode('tight'));
+      btnZoom.addEventListener('click', toggleZoom);
+      img.addEventListener('click', toggleZoom);
+    </script>
+  </body>
+</html>
