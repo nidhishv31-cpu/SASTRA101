@@ -45,8 +45,7 @@ export function BuildingDirectory() {
                 Campus buildings &amp; color-code directory
               </h3>
               <p className="mt-0.5 text-sm text-[var(--text-secondary)]">
-                Follows the repo map order (zig-zag from Main Entrance down through academic and
-                hostel zones).
+                Arranged alphabetically by building name for quick lookup.
               </p>
             </div>
             <span
